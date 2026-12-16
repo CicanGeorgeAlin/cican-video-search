@@ -1,80 +1,113 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080808">
-<meta name="description" content="CICAN Video Search — discover public videos across the web from one simple search.">
-<title>CICAN VIDEO SEARCH</title><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="CICAN VIDEO SEARCH — one search box to discover public videos across the web.">
+<title>CICAN VIDEO SEARCH</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark;--bg:#080808;--panel:#111;--line:#292929;--muted:#999;--white:#f7f7f7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}.shell{width:min(1120px,calc(100% - 32px));margin:auto}
-header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:.13em;font-size:14px}.mark{width:34px;height:34px;border:1px solid #555;border-radius:11px;display:grid;place-items:center;font-weight:900}.header-right{display:flex;align-items:center;gap:16px}.subtle{color:var(--muted);font-size:12px}
-button,input,select{font:inherit}button{cursor:pointer}.ghost{background:transparent;color:#ddd;border:1px solid var(--line);border-radius:999px;padding:9px 14px}
-.hero{text-align:center;padding:76px 0 34px}.eyebrow{font-size:11px;letter-spacing:.24em;color:#aaa;font-weight:700}h1{font-size:clamp(36px,7vw,68px);line-height:1.02;letter-spacing:-.055em;margin:17px 0 13px;font-weight:850}.hero p{color:#aaa;margin:0 auto 28px;max-width:570px}
-.search-wrap{max-width:790px;margin:auto;background:#111;border:1px solid #333;border-radius:17px;padding:7px;display:flex;gap:8px;box-shadow:0 14px 60px #0008}.search-wrap input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:13px 15px;font-size:16px}.primary{background:#f5f5f5;color:#080808;border:0;border-radius:12px;padding:0 23px;font-weight:800;min-height:48px}.search-hint{margin:12px 0 0;color:#777;font-size:12px}
-.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0}.chip{border:1px solid var(--line);border-radius:999px;background:#101010;color:#bbb;padding:7px 12px;font-size:12px}.chip.active{background:#eee;color:#111;border-color:#eee}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:32px 0 14px}h2{font-size:17px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
-.platforms{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.platform{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0}.platform:hover{border-color:#777;transform:translateY(-2px)}.platform-icon{width:30px;height:30px;border-radius:9px;background:#222;display:grid;place-items:center;font-size:13px;font-weight:800}.platform strong{display:block;font-size:13px}.platform small{display:block;color:#888;font-size:10px}
-.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.result{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.thumb{aspect-ratio:16/9;background:#1a1a1a;position:relative;display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.play{position:absolute;background:#000b;border:1px solid #777;color:white;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}.result-body{padding:13px}.result-title{font-size:14px;font-weight:700;line-height:1.35;text-decoration:none;display:block;margin-bottom:8px}.meta{font-size:11px;color:#999}.description{font-size:12px;color:#aaa;margin:9px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.result-actions{display:flex;gap:8px;margin-top:12px}.small-btn{font-size:11px;border:1px solid #3a3a3a;background:#1b1b1b;color:white;border-radius:9px;padding:8px 10px;text-decoration:none}.empty{border:1px dashed #333;border-radius:15px;padding:34px;text-align:center;color:#888;grid-column:1/-1}.status{color:#aaa;font-size:12px;min-height:20px;margin:14px 0}.notice{border:1px solid #292929;background:#101010;border-radius:14px;padding:15px;color:#aaa;font-size:12px;margin-top:18px}
-.toolbox{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:34px 0}.tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.tool h3{margin:0 0 6px;font-size:15px}.tool p{margin:0 0 13px;color:#999;font-size:12px}.field{display:flex;gap:8px}.field input,.setting-row select{min-width:0;flex:1;background:#080808;border:1px solid #333;border-radius:10px;color:white;padding:11px 12px;outline:none}.field button{border-radius:10px;border:0;background:#eee;color:#111;padding:0 15px;font-weight:750}video{width:100%;max-height:360px;background:#000;border-radius:10px;margin-top:12px}.setting-row{display:flex;gap:8px;margin-top:12px}.setting-row button{border-radius:10px;border:1px solid #444;background:#222;color:white;padding:0 13px}.fine{font-size:11px;color:#777;margin-top:9px}
-footer{border-top:1px solid var(--line);padding:24px 0 34px;margin-top:45px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#888;font-size:12px}footer a{color:#ddd;text-decoration:none}.coffee{font-weight:750}.modal{position:fixed;inset:0;background:#000d;display:none;place-items:center;padding:18px;z-index:5}.modal.open{display:grid}.modal-box{width:min(900px,100%);background:#111;border:1px solid #444;border-radius:16px;padding:12px}.modal-top{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px}.modal iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
-@media(max-width:760px){.platforms{grid-template-columns:repeat(2,1fr)}.results{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbox{grid-template-columns:1fr}.hero{padding-top:55px}}@media(max-width:480px){.shell{width:calc(100% - 22px)}.results{grid-template-columns:1fr}.search-wrap{flex-direction:column}.search-wrap input{padding:12px}.primary{width:100%}.header-right .subtle{display:none}.platform{padding:11px}}
-</style></head>
+:root{color-scheme:dark;--bg:#050505;--panel:#101010;--line:#292929;--muted:#999;--white:#f7f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}
+.shell{width:min(980px,calc(100% - 32px));margin:auto}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:850;letter-spacing:.14em}.mark{width:34px;height:34px;border:1px solid #666;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.header-note,.muted{color:var(--muted);font-size:12px}
+.hero{text-align:center;padding:76px 0 42px}.eyebrow{font-size:11px;letter-spacing:.25em;color:#aaa;font-weight:750}
+h1{font-size:clamp(38px,8vw,72px);line-height:.98;letter-spacing:-.06em;margin:18px 0 16px;font-weight:900}
+.intro{max-width:570px;margin:0 auto 30px;color:#aaa}
+.search{display:flex;gap:9px;max-width:760px;margin:auto;padding:7px;background:#111;border:1px solid #383838;border-radius:16px;box-shadow:0 15px 55px #0009}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px 15px;font-size:16px}
+.primary{border:0;border-radius:11px;background:#f4f4f4;color:#090909;font-weight:850;padding:0 22px;min-height:48px;cursor:pointer}
+.hint{font-size:11px;color:#777;margin-top:12px}
+.section{padding:10px 0 35px}.section-top{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:14px}
+h2{font-size:17px;margin:0}.section-top p{font-size:12px;color:#888;margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.source{display:flex;align-items:center;gap:12px;min-height:78px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,transform .15s}
+.source:hover{border-color:#888;transform:translateY(-2px)}
+.symbol{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:#242424;display:grid;place-items:center;font-size:17px;font-weight:850}
+.source strong{display:block;font-size:13px}.source small{display:block;color:#888;font-size:10px;margin-top:2px}
+.source .arrow{margin-left:auto;color:#888;font-size:15px}
+.status{min-height:22px;color:#bbb;font-size:12px;margin:12px 0 0}
+.note{border:1px solid #292929;border-radius:13px;background:#0d0d0d;padding:15px;color:#999;font-size:12px;margin:18px 0 35px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#888;font-size:11px}
+footer a{color:#eee}.coffee{font-weight:750}
+@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:58px 0 32px}}
+@media(max-width:440px){.shell{width:calc(100% - 22px)}.search{flex-direction:column}.search input{padding:12px}.primary{width:100%}.header-note{display:none}.source{padding:11px;gap:9px}}
+</style>
+</head>
 <body>
-<header class="shell"><a class="brand" href="./"><span class="mark">C</span><span>CICAN <span style="font-weight:450;color:#aaa">VIDEO SEARCH</span></span></a><div class="header-right"><span class="subtle">A simple search for videos</span><button class="ghost" id="settingsToggle">API settings</button></div></header>
+<header class="shell">
+<a class="brand" href="./"><span class="mark">C</span><span>CICAN <span style="font-weight:450;color:#aaa">VIDEO SEARCH</span></span></a>
+<span class="header-note">PUBLIC VIDEO DISCOVERY</span>
+</header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">DISCOVER VIDEOS ACROSS THE WEB</div><h1>One search.<br>More videos.</h1><p>Search public video pages by topic, person or keyword. Explore multiple platforms from one clean place.</p>
-<form class="search-wrap" id="searchForm"><input id="query" type="search" placeholder="What video are you looking for?" autocomplete="off" aria-label="Search videos"><button class="primary" type="submit">SEARCH VIDEOS</button></form>
-<div class="search-hint">Try a name, a subject, a place or an exact phrase.</div>
-<div class="filters"><button class="chip active" data-order="relevance">Most relevant</button><button class="chip" data-order="date">Newest</button><button class="chip" data-order="viewCount">Most viewed</button><select class="chip" id="duration" aria-label="Video duration"><option value="">Any duration</option><option value="short">Under 4 minutes</option><option value="medium">4–20 minutes</option><option value="long">Over 20 minutes</option></select></div></section>
-<section><div class="section-head"><div><h2>Search by platform</h2><p>Open targeted public-web searches for the same topic.</p></div></div>
-<div class="platforms"><a class="platform" data-site="youtube.com" href="#"><span class="platform-icon">▶</span><span><strong>YouTube</strong><small>Videos and Shorts</small></span></a><a class="platform" data-site="facebook.com" href="#"><span class="platform-icon">f</span><span><strong>Facebook</strong><small>Public video pages</small></span></a><a class="platform" data-site="tiktok.com" href="#"><span class="platform-icon">♪</span><span><strong>TikTok</strong><small>Public video pages</small></span></a><a class="platform" data-site="instagram.com" href="#"><span class="platform-icon">◎</span><span><strong>Instagram</strong><small>Reels and videos</small></span></a><a class="platform" data-site="vimeo.com" href="#"><span class="platform-icon">v</span><span><strong>Vimeo</strong><small>Public videos</small></span></a></div></section>
-<section><div class="section-head"><div><h2>Search results across video sources</h2><p id="resultCaption">Enter a topic to search across available sources.</p></div><span class="subtle" id="resultCount"></span></div><div class="status" id="status" role="status" aria-live="polite"></div><div class="results" id="results"><div class="empty">Enter a topic to search across video platforms.</div></div><div class="notice">Search results link to their original platforms. Each platform controls its own content, visibility and download permissions. CICAN does not bypass private accounts, logins or platform restrictions.</div></section>
-<section class="toolbox">
-<div class="tool"><h3>Preview a direct video</h3><p>Paste a direct MP4 or WebM file URL that you own or are allowed to use.</p><div class="field"><input id="directUrl" type="url" placeholder="https://example.com/video.mp4"><button id="previewBtn" type="button">PREVIEW</button></div><video id="directPlayer" controls playsinline hidden></video><div id="downloadArea" hidden style="margin-top:10px"><a class="small-btn" id="downloadBtn" href="#" download>↓ DOWNLOAD VIDEO</a><div class="fine">Download availability depends on the source server and your rights to the file.</div></div></div>
-<div class="tool" id="settings"><h3>Connect YouTube search</h3><p>Use your own free YouTube Data API key. It stays in this browser and is never sent to CICAN.</p><div class="field"><input id="apiKey" type="password" placeholder="Paste YouTube API key" autocomplete="off"><button id="saveKey" type="button">SAVE</button></div><div class="setting-row"><select id="region"><option value="IE">Ireland</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="RO">Romania</option></select><select id="language"><option value="">Any language</option><option value="en">English</option><option value="ro">Romanian</option></select></div><div class="fine" id="keyState">No API key saved.</div><div class="fine">Enable YouTube Data API v3 in Google Cloud. <a href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener">Official setup guide</a>.</div></div>
-</section></main>
-<footer class="shell"><span>© <span id="year"></span> CICAN VIDEO SEARCH · By CICAN GEORGE ALIN</span><span><a class="coffee" href="https://buymeacoffee.com/cican" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>　·　<a href="https://github.com/CicanGeorgeAlin/cican-video-search" target="_blank" rel="noopener">Open source on GitHub</a></span></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video preview"><div class="modal-box"><div class="modal-top"><strong id="modalTitle">Video preview</strong><button class="ghost" id="closeModal">CLOSE</button></div><iframe id="embed" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="YouTube video preview"></iframe></div></div>
+<section class="hero">
+<div class="eyebrow">DISCOVER PUBLIC VIDEOS ACROSS THE WEB</div>
+<h1>One search.<br>Many sources.</h1>
+<p class="intro">Search once, then explore video results across major platforms and video search engines. No account or API key required by CICAN.</p>
+<form class="search" id="searchForm">
+<input id="query" type="search" placeholder="Search videos, people, places or topics…" aria-label="Search videos" autocomplete="off" required>
+<button class="primary" type="submit">SEARCH VIDEOS</button>
+</form>
+<div class="hint">Enter a topic, then choose where you want to search.</div>
+</section>
+<section class="section" id="sources">
+<div class="section-top"><div><h2 id="heading">Choose a search source</h2><p id="caption">Your search will be sent directly to the selected platform.</p></div><span class="muted" id="sourceCount">8 sources</span></div>
+<div class="grid" id="sourceGrid">
+<a class="source" data-source="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="symbol">▶</span><span><strong>YouTube</strong><small>Videos and Shorts</small></span><span class="arrow">↗</span></a>
+<a class="source" data-source="google" href="https://www.google.com/search?tbm=vid" target="_blank" rel="noopener"><span class="symbol">G</span><span><strong>Google Videos</strong><small>Videos indexed across the web</small></span><span class="arrow">↗</span></a>
+<a class="source" data-source="bing" href="https://www.bing.com/videos" target="_blank" rel="noopener"><span class="symbol">b</span><span><strong>Bing Videos</strong><small>Video search index</small></span><span class="arrow">↗</span></a>
+<a class="source" data-source="tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener"><span class="symbol">♪</span><span><strong>TikTok</strong><small>Public videos</small></span><span class="arrow">↗</span></a>
+<a class="source" data-source="facebook" href="https://www.facebook.com/watch/" target="_blank" rel="noopener"><span class="symbol">f</span><span><strong>Facebook</strong><small>Public video search</small></span><span class="arrow">↗</span></a>
+<a class="source" data-source="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener"><span class="symbol">◎</span><span><strong>Instagram</strong><small>Reels and public videos</small></span><span class="arrow">↗</span></a>
+<a class="source" data-source="vimeo" href="https://vimeo.com/" target="_blank" rel="noopener"><span class="symbol">v</span><span><strong>Vimeo</strong><small>Creative and public videos</small></span><span class="arrow">↗</span></a>
+<a class="source" data-source="dailymotion" href="https://www.dailymotion.com/" target="_blank" rel="noopener"><span class="symbol">D</span><span><strong>Dailymotion</strong><small>Public video library</small></span><span class="arrow">↗</span></a>
+</div>
+<div class="status" id="status" role="status" aria-live="polite">Ready. Enter a search above to prepare all eight destinations.</div>
+</section>
+<div class="note"><strong style="color:#ddd">How this works:</strong> CICAN prepares the same search phrase for each source and opens the original search pages. Each platform controls its own results, availability and ranking. This first version does not scrape websites, merge private data or claim to index every video. Search coverage varies by platform.</div>
+</main>
+<footer class="shell">
+<span>© <span id="year"></span> CICAN VIDEO SEARCH · BY CICAN GEORGE ALIN</span>
+<span><a class="coffee" href="https://buymeacoffee.com/cican" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>　·　<a href="https://github.com/CicanGeorgeAlin/cican-video-search" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
 <script>
 (() => {
-const $ = id => document.getElementById(id);let order="relevance";const API="https://www.googleapis.com/youtube/v3/search";$("year").textContent=new Date().getFullYear();
-function q(){return $("query").value.trim()}
-function updateLinks(){document.querySelectorAll("[data-site]").forEach(a=>{const phrase="site:"+a.dataset.site+" "+(q()||"video")+" video";a.href="https://www.google.com/search?q="+encodeURIComponent(phrase);a.target="_blank";a.rel="noopener"})}
-$("query").addEventListener("input",updateLinks);$("searchForm").addEventListener("submit",e=>{e.preventDefault();updateLinks();search()});
-document.querySelectorAll("[data-order]").forEach(b=>b.addEventListener("click",()=>{order=b.dataset.order;document.querySelectorAll("[data-order]").forEach(x=>x.classList.toggle("active",x===b));if(q())search()}));
-$("duration").addEventListener("change",()=>{if(q())search()});$("settingsToggle").addEventListener("click",()=>$("settings").scrollIntoView({behavior:"smooth",block:"center"}));
-$("apiKey").value=localStorage.getItem("cican_youtube_api_key")||"";$("keyState").textContent=$("apiKey").value?"API key saved in this browser.":"No API key saved.";
-$("saveKey").addEventListener("click",()=>{const key=$("apiKey").value.trim();if(key)localStorage.setItem("cican_youtube_api_key",key);else localStorage.removeItem("cican_youtube_api_key");$("keyState").textContent=key?"API key saved in this browser.":"API key removed.";$("status").textContent="Settings updated."});
-function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function date(v){try{return new Date(v).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}catch{return""}}
-function render(items,term){
-const root=$("results"),qv=term||q();
-const destinations=[
-{name:"YouTube",detail:"Public videos and Shorts",url:"https://www.youtube.com/results?search_query="+encodeURIComponent(qv)},
-{name:"Google Videos",detail:"Video pages indexed across the web",url:"https://www.google.com/search?tbm=vid&q="+encodeURIComponent(qv)},
-{name:"Bing Videos",detail:"Video search index",url:"https://www.bing.com/videos/search?q="+encodeURIComponent(qv)},
-{name:"Facebook",detail:"Public video search",url:"https://www.facebook.com/search/videos/?q="+encodeURIComponent(qv)},
-{name:"TikTok",detail:"Public TikTok search",url:"https://www.tiktok.com/search?q="+encodeURIComponent(qv)},
-{name:"Instagram",detail:"Public Reels and video search",url:"https://www.google.com/search?q="+encodeURIComponent("site:instagram.com/reel/ "+qv)},
-{name:"Vimeo",detail:"Public Vimeo videos",url:"https://vimeo.com/search?q="+encodeURIComponent(qv)}
-];
-const videoCards=(items||[]).map(item=>{const s=item.snippet||{},id=item.id&&item.id.videoId,thumb=s.thumbnails&&(s.thumbnails.medium||s.thumbnails.default),url=id?"https://www.youtube.com/watch?v="+encodeURIComponent(id):"#";return '<article class="result"><div class="thumb">'+(thumb?'<img loading="lazy" src="'+esc(thumb.url)+'" alt="">':"")+'<button class="play" data-preview="'+esc(id||"")+'" aria-label="Preview video">▶</button></div><div class="result-body"><a class="result-title" href="'+url+'" target="_blank" rel="noopener">'+esc(s.title||"Untitled video")+'</a><div class="meta">'+esc(s.channelTitle||"YouTube")+' · '+esc(date(s.publishedAt))+'</div><p class="description">'+esc(s.description||"")+'</p><div class="result-actions"><a class="small-btn" href="'+url+'" target="_blank" rel="noopener">OPEN VIDEO ↗</a><span class="small-btn" title="Downloads are controlled by the original platform">SOURCE VIDEO</span></div></div></article>'}).join("");
-const searchCards=destinations.map(d=>'<article class="result"><div class="thumb"><span style="font-size:30px;font-weight:800;letter-spacing:.04em">'+esc(d.name.slice(0,1))+'</span></div><div class="result-body"><div class="result-title">'+esc(d.name)+'</div><div class="meta">'+esc(d.detail)+'</div><p class="description">Open the live search for “'+esc(qv)+'” on '+esc(d.name)+'. Results are provided by the original platform or search engine.</p><div class="result-actions"><a class="small-btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">OPEN RESULTS ↗</a></div></div></article>').join("");
-$("resultCount").textContent=(items||[]).length?items.length+" YouTube matches + "+destinations.length+" search sources":destinations.length+" search sources";
-if(!qv){root.innerHTML='<div class="empty">Enter a topic to search across video platforms.</div>';return}
-root.innerHTML=videoCards+searchCards;
-root.querySelectorAll("[data-preview]").forEach(b=>b.addEventListener("click",()=>{if(!b.dataset.preview)return;$("modalTitle").textContent="YouTube preview";$("embed").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(b.dataset.preview)+"?autoplay=1";$("modal").classList.add("open")}));
+const input = document.getElementById("query");
+const form = document.getElementById("searchForm");
+const status = document.getElementById("status");
+const cards = [...document.querySelectorAll("[data-source]")];
+const encode = value => encodeURIComponent(value.trim());
+const urls = term => ({
+youtube: "https://www.youtube.com/results?search_query=" + encode(term),
+google: "https://www.google.com/search?tbm=vid&q=" + encode(term),
+bing: "https://www.bing.com/videos/search?q=" + encode(term),
+tiktok: "https://www.tiktok.com/search?q=" + encode(term),
+facebook: "https://www.facebook.com/search/videos/?q=" + encode(term),
+instagram: "https://www.google.com/search?q=" + encode("site:instagram.com/reel/ " + term),
+vimeo: "https://vimeo.com/search?q=" + encode(term),
+dailymotion: "https://www.dailymotion.com/search/" + encode(term) + "/videos"
+});
+function prepareSearch(term, announce) {
+const value = term.trim();
+if (!value) return false;
+const destinations = urls(value);
+cards.forEach(card => { card.href = destinations[card.dataset.source]; });
+document.getElementById("heading").textContent = "Search: " + value;
+document.getElementById("caption").textContent = "Choose any source below. Each opens its live search in a new tab.";
+status.textContent = announce ? "Search prepared for all 8 sources. Select a platform to view its live results." : "Search links updated.";
+return true;
 }
-async function search(){
-const term=q();if(!term){$("status").textContent="Enter a search term first.";render([],"");return}
-updateLinks();$("status").textContent="Preparing searches across video sources…";$("resultCaption").textContent='Search sources for "'+term+'"';
-const key=localStorage.getItem("cican_youtube_api_key");
-if(!key){render([],term);$("status").textContent="Ready. Open any source card to see live results. Add your own YouTube API key to show YouTube videos directly here.";return}
-const p=new URLSearchParams({part:"snippet",type:"video",q:term,maxResults:"18",order:order,regionCode:$("region").value,key:key});if($("language").value)p.set("relevanceLanguage",$("language").value);if($("duration").value)p.set("videoDuration",$("duration").value);
-try{const r=await fetch(API+"?"+p.toString()),data=await r.json();if(!r.ok)throw new Error(data.error&&data.error.message||"YouTube search failed.");render(data.items||[],term);$("status").textContent=(data.items||[]).length?"YouTube search complete. Other source cards open live searches.":"No YouTube matches; other source searches are ready."}
-catch(err){render([],term);$("status").textContent="YouTube API: "+err.message+" Other source searches are still ready. Check your API key, enabled API and quota."}
-}
-$("previewBtn").addEventListener("click",()=>{const url=$("directUrl").value.trim();if(!/^https?:\/\//i.test(url)){$("status").textContent="Enter a valid direct video URL beginning with https:// or http://.";return}$("directPlayer").src=url;$("directPlayer").hidden=false;$("downloadBtn").href=url;$("downloadBtn").setAttribute("download","");$("downloadArea").hidden=false;$("status").textContent="Direct video loaded. If the source allows it, use Download Video.";$("directPlayer").load()});
-function close(){ $("modal").classList.remove("open");$("embed").src="" }$("closeModal").addEventListener("click",close);$("modal").addEventListener("click",e=>{if(e.target===$("modal"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});updateLinks();
+input.addEventListener("input", () => { if (input.value.trim()) prepareSearch(input.value, false); });
+form.addEventListener("submit", event => {
+event.preventDefault();
+if (!prepareSearch(input.value, true)) return;
+document.getElementById("sources").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("year").textContent = new Date().getFullYear();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
