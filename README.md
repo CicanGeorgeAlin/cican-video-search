@@ -1,46 +1,53 @@
 # CICAN VIDEO SEARCH
 
-**A simple, free-first video discovery tool by CICAN GEORGE ALIN.**
+**A fast, free-first federated video search tool by CICAN GEORGE ALIN.**
 
 Live website: https://cicangeorgealin.github.io/cican-video-search/
 
-## Features
-- One search interface that prepares searches across YouTube, Google Videos, Bing Videos, Facebook, TikTok, Instagram and Vimeo.
-- Search destination cards appear even when no API key is configured; each opens live results on its original platform or search engine.
-- Integrated YouTube result cards when a visitor supplies their own YouTube Data API v3 key.
-- Optional integrated YouTube results using the official YouTube Data API v3.
-- Relevance, newest, most-viewed and duration filters for YouTube search.
-- Preview YouTube videos using the official embed player.
-- Preview and attempt browser download of direct video files that the user owns or is authorized to download.
-- Mobile-first dark interface and Buy Me a Coffee link.
+## Federated Search V1
+
+Enter one search phrase and CICAN prepares it for eight public video search destinations:
+
+- YouTube
+- Google Videos
+- Bing Videos
+- TikTok
+- Facebook
+- Instagram (public Reels discovery through Google indexing)
+- Vimeo
+- Dailymotion
+
+Choose a destination to open its live search results in a new tab. No API key, account, subscription or paid service is required by CICAN.
+
+## How it works
+
+This is a static website hosted on GitHub Pages. Browser-side JavaScript encodes the search phrase and creates the corresponding public search URLs. The results are served by each original platform or search engine.
+
+**Federated search is not a single merged video index.** CICAN does not scrape platforms or claim to retrieve every result into its own database. Coverage, ranking and access vary by provider. Instagram discovery uses Google's public indexing and will not expose every Reel.
 
 ## Free-first policy
-No paid APIs, subscriptions, paid hosting or paid downloader services are part of this project. If an integration requires payment, it will not be added without explicit approval.
 
-The site uses GitHub Pages and browser-side JavaScript. YouTube API keys are entered by the visitor and stored only in that visitor's browser local storage. Do not commit API keys to this repository. Restrict any Google API key to this site's HTTP referrers and the YouTube Data API.
+No paid APIs, subscriptions, paid hosting or paid downloader services are part of V1. Future integrations must use official, permitted access and must not introduce paid dependencies without explicit approval.
 
-See the [official YouTube quota documentation](https://developers.google.com/youtube/v3/determine_quota_cost).
+## Privacy and permissions
 
-## Important limitations
-There is no universal, unlimited, free API that searches every social network. The federated search page opens live platform/search-engine results in separate tabs; it does not merge or scrape every platform's results into one index. Integrated result cards are currently available for YouTube when a visitor supplies an API key. Other platforms use public search destinations where an official, free, permitted integrated API is not available.
-
-This project does not scrape behind logins, bypass privacy controls, defeat DRM, or circumvent platform download restrictions. YouTube search results open on YouTube; the API does not provide a general video-file download endpoint. The direct-file preview/download tool works only where the source server permits browser access and downloading.
-
-## Enable YouTube search
-1. Create a project in [Google Cloud Console](https://console.cloud.google.com/).
-2. Enable **YouTube Data API v3**.
-3. Create an API key.
-4. Restrict the key to HTTP referrers for this GitHub Pages website and restrict the API to YouTube Data API v3.
-5. Open the website, choose **API settings**, paste the key and save.
-
-Platform search links work without an API key.
+- The search phrase is sent only to the platform the visitor chooses to open.
+- CICAN does not operate a video database or collect platform search results.
+- The project does not scrape behind logins, bypass privacy controls, defeat DRM or circumvent platform download restrictions.
+- Video playback and downloading remain on the original platform and subject to its rules and the visitor's rights.
 
 ## Hosting
+
 This repository is designed for GitHub Pages. The workflow in `.github/workflows/pages.yml` deploys the repository root. In GitHub, set **Settings → Pages → Build and deployment → Source → GitHub Actions** if it is not already selected.
 
 ## Principles
-- Simple and effective.
+
+- Fast, simple and mobile-friendly.
 - Free-first, with no paid dependencies.
 - Public content and permitted access only.
 - Original sources remain clearly identified.
 - No false promises about universal search or downloads.
+
+## Support
+
+https://buymeacoffee.com/cican
