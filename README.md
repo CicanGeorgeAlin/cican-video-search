@@ -5,8 +5,9 @@
 Live website: https://cicangeorgealin.github.io/cican-video-search/
 
 ## Features
-- One search interface for exploring public video pages.
-- Targeted public-web searches for YouTube, Facebook, TikTok, Instagram and Vimeo.
+- One search interface that prepares searches across YouTube, Google Videos, Bing Videos, Facebook, TikTok, Instagram and Vimeo.
+- Search destination cards appear even when no API key is configured; each opens live results on its original platform or search engine.
+- Integrated YouTube result cards when a visitor supplies their own YouTube Data API v3 key.
 - Optional integrated YouTube results using the official YouTube Data API v3.
 - Relevance, newest, most-viewed and duration filters for YouTube search.
 - Preview YouTube videos using the official embed player.
@@ -21,7 +22,7 @@ The site uses GitHub Pages and browser-side JavaScript. YouTube API keys are ent
 See the [official YouTube quota documentation](https://developers.google.com/youtube/v3/determine_quota_cost).
 
 ## Important limitations
-There is no universal, unlimited, free API that searches every social network. Platform-specific public search links are used where an official, free, permitted integrated API is not available.
+There is no universal, unlimited, free API that searches every social network. The federated search page opens live platform/search-engine results in separate tabs; it does not merge or scrape every platform's results into one index. Integrated result cards are currently available for YouTube when a visitor supplies an API key. Other platforms use public search destinations where an official, free, permitted integrated API is not available.
 
 This project does not scrape behind logins, bypass privacy controls, defeat DRM, or circumvent platform download restrictions. YouTube search results open on YouTube; the API does not provide a general video-file download endpoint. The direct-file preview/download tool works only where the source server permits browser access and downloading.
 
