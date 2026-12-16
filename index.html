@@ -46,15 +46,15 @@ footer a{color:#eee}.coffee{font-weight:750}
 <section class="hero">
 <div class="eyebrow">DISCOVER PUBLIC VIDEOS ACROSS THE WEB</div>
 <h1>One search.<br>Many sources.</h1>
-<p class="intro">Search once, then explore video results across major platforms and video search engines. No account or API key required by CICAN.</p>
+<p class="intro">Enter a topic and press search to see video results in Google Videos. You can also open the same search directly on each platform below. No API key required.</p>
 <form class="search" id="searchForm">
 <input id="query" type="search" placeholder="Search videos, people, places or topics…" aria-label="Search videos" autocomplete="off" required>
-<button class="primary" type="submit">SEARCH VIDEOS</button>
+<button class="primary" type="submit">SEARCH THE WEB</button>
 </form>
-<div class="hint">Enter a topic, then choose where you want to search.</div>
+<div class="hint">Main search opens Google Videos. Use the source cards below to search individual platforms.</div>
 </section>
 <section class="section" id="sources">
-<div class="section-top"><div><h2 id="heading">Choose a search source</h2><p id="caption">Your search will be sent directly to the selected platform.</p></div><span class="muted" id="sourceCount">8 sources</span></div>
+<div class="section-top"><div><h2 id="heading">Search this topic on another platform</h2><p id="caption">Choose a platform to open its own live search results.</p></div><span class="muted" id="sourceCount">8 sources</span></div>
 <div class="grid" id="sourceGrid">
 <a class="source" data-source="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="symbol">▶</span><span><strong>YouTube</strong><small>Videos and Shorts</small></span><span class="arrow">↗</span></a>
 <a class="source" data-source="google" href="https://www.google.com/search?tbm=vid" target="_blank" rel="noopener"><span class="symbol">G</span><span><strong>Google Videos</strong><small>Videos indexed across the web</small></span><span class="arrow">↗</span></a>
@@ -97,14 +97,15 @@ const destinations = urls(value);
 cards.forEach(card => { card.href = destinations[card.dataset.source]; });
 document.getElementById("heading").textContent = "Search: " + value;
 document.getElementById("caption").textContent = "Choose any source below. Each opens its live search in a new tab.";
-status.textContent = announce ? "Search prepared for all 8 sources. Select a platform to view its live results." : "Search links updated.";
+status.textContent = announce ? "Opening Google Videos. Return here to try another source below." : "Platform search links updated.";
 return true;
 }
 input.addEventListener("input", () => { if (input.value.trim()) prepareSearch(input.value, false); });
 form.addEventListener("submit", event => {
 event.preventDefault();
 if (!prepareSearch(input.value, true)) return;
-document.getElementById("sources").scrollIntoView({behavior:"smooth",block:"start"});
+const destination = urls(input.value).google;
+window.location.assign(destination);
 });
 document.getElementById("year").textContent = new Date().getFullYear();
 })();
